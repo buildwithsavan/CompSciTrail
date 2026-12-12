@@ -2,6 +2,7 @@ from django.urls import path
 
 from .views import (
     CourseDetailAPIView,
+    CourseDetailPageView,
     CourseListAPIView,
     CourseListPageView,
     CurriculumOverviewAPIView,
@@ -13,6 +14,11 @@ app_name = "curriculum"
 urlpatterns = [
     path("curriculum/", CurriculumOverviewPageView.as_view(), name="overview"),
     path("curriculum/courses/", CourseListPageView.as_view(), name="course_list"),
+    path(
+        "curriculum/courses/<slug:slug>/",
+        CourseDetailPageView.as_view(),
+        name="course_detail",
+    ),
     path(
         "api/curriculum/overview/",
         CurriculumOverviewAPIView.as_view(),

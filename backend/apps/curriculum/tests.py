@@ -33,6 +33,29 @@ class CurriculumTests(TestCase):
             is_published=False,
         )
 
+    def test_curriculum_overview_page_renders_tracks(self):
+        response = self.client.get(reverse("curriculum:overview"))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Foundations")
+        self.assertNotContains(response, "Draft Course")
+
+    def test_course_list_and_detail_pages_render_published_courses(self):
+        list_resp = self.client.get(
+            reverse("curriculum:course_list"),
+            {"track": "foundations", "level": "beginner"},
+        )
+        self.assertEqual(list_resp.status_code, 200)
+        self.assertContains(list_resp, "CS101")
+        self.assertContains(list_resp, "Introduction to Computer Science")
+        self.assertNotContains(list_resp, "Draft Course")
+
+        detail_resp = self.client.get(
+            reverse("curriculum:course_detail", kwargs={"slug": self.course.slug})
+        )
+        self.assertEqual(detail_resp.status_code, 200)
+        self.assertContains(detail_resp, "CS101")
+        self.assertContains(detail_resp, "Introduction to Computer Science")
+
     def test_curriculum_overview_api(self):
         response = self.client.get(reverse("curriculum:api_overview"))
         self.assertEqual(response.status_code, 200)
