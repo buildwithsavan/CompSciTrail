@@ -166,14 +166,14 @@ class PublicSiteTests(TestCase):
     def test_login_page_gmail_validation_eye_toggle_and_register_link(self):
         get_resp = self.client.get(reverse("public_site:login"))
         self.assertEqual(get_resp.status_code, 200)
-        self.assertContains(get_resp, "cst-auth-card__banner")
+        self.assertContains(get_resp, "cst-split-card--auth")
         self.assertContains(get_resp, 'data-password-eye="id_password"')
         self.assertContains(get_resp, reverse("public_site:register"))
         self.assertNotContains(get_resp, "feedback-section")
 
         reg_resp = self.client.get(reverse("public_site:register"))
         self.assertEqual(reg_resp.status_code, 200)
-        self.assertContains(reg_resp, "cst-auth-card__banner")
+        self.assertContains(reg_resp, "cst-split-card--auth")
         self.assertContains(reg_resp, 'data-password-eye="id_password"')
         self.assertContains(reg_resp, 'data-password-eye="id_confirm_password"')
 
@@ -200,7 +200,7 @@ class PublicSiteTests(TestCase):
     def test_contact_form_rejects_past_date_and_saves_valid_submission(self):
         get_resp = self.client.get(reverse("public_site:contact"))
         self.assertEqual(get_resp.status_code, 200)
-        self.assertContains(get_resp, "cst-auth-card__banner")
+        self.assertContains(get_resp, "cst-split-card--auth")
 
         yesterday = (timezone.localdate() - timedelta(days=1)).isoformat()
         today = timezone.localdate().isoformat()

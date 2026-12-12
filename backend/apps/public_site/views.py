@@ -331,8 +331,9 @@ class RegionDetailPageView(TemplateView):
             if not region_data:
                 raise Http404("Region not found.")
 
-        tracks = (
-            CurriculumTrack.objects.filter(is_published=True)
+        tracks_qs = (
+            CurriculumTrack.objects.select_related("region", "category")
+            .filter(is_published=True)
             .annotate(
                 course_count=Count(
                     "courses",
@@ -341,6 +342,11 @@ class RegionDetailPageView(TemplateView):
             )
             .order_by("display_order", "title")
         )
+        if region_obj:
+            regional_tracks = tracks_qs.filter(region=region_obj)
+            tracks = regional_tracks if regional_tracks.exists() else tracks_qs
+        else:
+            tracks = tracks_qs
 
         context.update(
             {
