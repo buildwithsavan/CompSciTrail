@@ -1,0 +1,82 @@
+:root {
+    --cst-bg: #f8fafc;
+    --cst-surface: #ffffff;
+    --cst-surface-muted: #f1f5f9;
+    --cst-border: #e2e8f0;
+    --cst-text: #0f172a;
+    --cst-text-muted: #475569;
+    --cst-primary: #2563eb;
+    --cst-primary-hover: #1d4ed8;
+    --cst-danger: #dc2626;
+    --cst-danger-hover: #b91c1c;
+    --cst-radius: 8px;
+    --cst-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    --cst-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--cst-font);
+    background-color: var(--cst-bg);
+    color: var(--cst-text);
+    line-height: 1.5;
+}
+
+a {
+    color: var(--cst-primary);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.cst-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.cst-container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+.cst-main {
+    flex: 1;
+    padding: 2rem 0;
+}
+
+.cst-card {
+    background: var(--cst-surface);
+    border: 1px solid var(--cst-border);
+    border-radius: var(--cst-radius);
+    padding: 1.5rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.cst-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.cst-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+}
+
+.cst-muted {
+    color: var(--cst-text-muted);
+}
